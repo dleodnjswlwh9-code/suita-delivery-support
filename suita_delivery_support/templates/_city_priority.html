@@ -1,0 +1,55 @@
+{% macro city_priority(id, title='配送計画の優先基準') -%}
+<section class="city-priority-card" aria-label="{{ title }}">
+  <h2 class="city-priority-title">{{ title }}</h2>
+  <select id="{{ id }}" data-city-priority hidden aria-hidden="true" tabindex="-1">
+    <option value="time">配送時間を優先</option>
+    <option value="urgency">早期供給を優先</option>
+    <option value="balance">時間と早期供給の両立</option>
+  </select>
+  <div class="city-priority-options" role="group" aria-label="{{ title }}を選択">
+    <div class="city-priority-option" data-city-priority-value="time">
+      <button type="button" class="city-priority-pick" data-city-priority-choice="time" aria-pressed="true">
+        <span class="city-priority-choice-title"><span class="city-priority-number">①</span>配送時間を優先</span>
+        <span class="city-priority-summary">最も短時間で完了する計画を選択します。</span>
+      </button>
+      <details class="city-priority-detail">
+        <summary>詳細設定</summary>
+        <div class="city-priority-detail-body">
+          <span class="city-priority-metric">判定基準：配送完了時間（F2）</span>
+          <p>各配送回の最終帰着時刻を合計し、その値が最小の計画を選択します。</p>
+          <p>配送時間は短くなりますが、配送途中の不足が大きくなる場合があります。</p>
+        </div>
+      </details>
+    </div>
+    <div class="city-priority-option" data-city-priority-value="urgency">
+      <button type="button" class="city-priority-pick" data-city-priority-choice="urgency" aria-pressed="false">
+        <span class="city-priority-choice-title"><span class="city-priority-number">②</span>早期供給を優先</span>
+        <span class="city-priority-summary">配送途中の物資不足が小さい計画を選択します。</span>
+      </button>
+      <details class="city-priority-detail">
+        <summary>詳細設定</summary>
+        <div class="city-priority-detail-body">
+          <span class="city-priority-metric">判定基準：累積途中不足度（F3）</span>
+          <p>各避難所の緊急度を反映し、F3が最小の計画を選択します。</p>
+          <p>早い段階での供給を重視するため、所要時間が長くなる場合があります。</p>
+        </div>
+      </details>
+    </div>
+    <div class="city-priority-option" data-city-priority-value="balance">
+      <button type="button" class="city-priority-pick" data-city-priority-choice="balance" aria-pressed="false">
+        <span class="city-priority-choice-title"><span class="city-priority-number">③</span>時間と早期供給の両立</span>
+        <span class="city-priority-summary">配送時間と途中の物資不足を両方考慮します。</span>
+      </button>
+      <details class="city-priority-detail">
+        <summary>詳細設定</summary>
+        <div class="city-priority-detail-body">
+          <span class="city-priority-metric">判定基準：F2とF3</span>
+          <p>最短時間＋15分以内の候補から、F3が最小の計画を選択します。</p>
+          <p>許容する追加時間：15分（固定）</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <p class="city-priority-boundary">配分公平性は別項目の「配分の調整幅（Δ）」で設定します。優先基準を変更しても目標配分率・緊急度・Δは変わりません。</p>
+</section>
+{%- endmacro %}
