@@ -1,0 +1,7 @@
+{
+  "source": "manuscript_rev32.zip/matlab_code/reference/six_shelter_rev32.csv",
+  "setting": "sigma_s=5, 6 shelters, 40 boxes, delta 0 / 0.02 / 0.07",
+  "rev32NonDominated": 35,
+  "rev31Comparative": 24,
+  "note": "rev31 rows are clearly flagged as comparison"
+}
