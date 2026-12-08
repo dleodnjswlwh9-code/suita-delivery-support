@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}物資輸送例題｜Rev32{% endblock %}
+{% block content %}
+<div id="matlab-comparison" class="rev32-operator-ui">
+  <div class="r32-page-head">
+    <h1>物資輸送例題</h1>
+  </div>
+
+  <section class="r32-card">
+    <div class="r32-card-head"><h2>配送条件</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-summary-grid">
+        <div><small>避難所</small><strong>6か所</strong></div>
+        <div><small>拠点在庫</small><strong>40箱</strong></div>
+        <div><small>車両</small><strong>2台</strong><em>各10箱</em></div>
+        <div><small>最大配送回数</small><strong>3回</strong></div>
+      </div>
+
+      <div class="r32-control-grid">
+        <section class="r32-control-block">
+          <div class="r32-block-head">
+            <h3 title="必要量に対する目標供給率">目標配分率</h3>
+            <div class="r32-inline-switch" id="r32-target-mode">
+              <button type="button" data-mode="fixed" aria-pressed="true">固定</button>
+              <button type="button" data-mode="byShelter" aria-pressed="false">避難所別</button>
+            </div>
+          </div>
+          <div id="r32-target-fixed-wrap" class="r32-single-input">
+            <label for="r32-target-fixed">共通の目標配分率（%）</label>
+            <input id="r32-target-fixed" type="number" min="0" max="95" step="1" value="50">
+          </div>
+          <div id="r32-target-list" class="r32-edit-grid" hidden></div>
+        </section>
+
+        <section class="r32-control-block">
+          <div class="r32-block-head"><h3 title="避難所での荷下ろし固定作業時間">立ち寄り作業時間</h3></div>
+          <div class="r32-inline-switch" id="r32-sigma-stop">
+            <button type="button" data-value="0" aria-pressed="false">0分</button>
+            <button type="button" data-value="5" aria-pressed="true">5分</button>
+          </div>
+        </section>
+
+        <section class="r32-control-block">
+          <div class="r32-block-head"><h3 title="数値が大きい避難所への早期供給を優先">緊急度</h3></div>
+          <div id="r32-gamma-values" class="r32-edit-grid"></div>
+          <div class="r32-mini-actions">
+            <button type="button" id="r32-gamma-default">既定値に戻す</button>
+            <button type="button" id="r32-gamma-uniform">すべて1にする</button>
+          </div>
+        </section>
+
+        <section class="r32-control-block">
+          <div class="r32-block-head"><h3 title="最良の配分評価から許容する差">配分の調整幅</h3></div>
+          <div class="r32-inline-switch" id="r32-delta">
+            <button type="button" data-value="0">0</button>
+            <button type="button" data-value="0.02">0.02</button>
+            <button type="button" data-value="0.07">0.07</button>
+          </div>
+        </section>
+      </div>
+      <div class="r32-calc-action" id="r32-calc-action">
+        <span id="r32-calc-message" role="status" aria-live="polite"></span>
+        <button id="r32-recalculate" type="button">この条件で計算する</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="r32-card" data-r32-result>
+    <div class="r32-card-head"><h2>配送候補の比較</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-priority-bar" id="r32-priority">
+        <button type="button" data-value="time">配送時間優先</button>
+        <button type="button" data-value="urgency">早期供給優先</button>
+        <button type="button" data-value="balance">時間・早期供給の両立</button>
+      </div>
+
+      <div class="r32-comparison-layout">
+        <div class="r32-plot-panel">
+          <h3>配送計画の比較グラフ</h3>
+          <svg id="r32-plot" viewBox="0 0 900 520" role="img" aria-label="配送候補の比較グラフ"></svg>
+        </div>
+        <div class="r32-picked-panel">
+          <h3>選択中の配送計画</h3>
+          <div class="r32-picked-grid" id="r32-picked-grid">
+            <div><small>候補数</small><strong id="r32-count">—</strong></div>
+            <div><small>選択計画</small><strong id="r32-picked-name">—</strong></div>
+            <div><small>総配送量</small><strong id="r32-total">—</strong></div>
+            <div><small>完了時間</small><strong id="r32-f2">—</strong></div>
+            <div><small>使用配送回</small><strong id="r32-rounds-used">—</strong></div>
+            <div><small>使用車両</small><strong id="r32-vehicles">—</strong></div>
+          </div>
+          <p class="r32-reason" id="r32-reason"></p>
+          <div class="r32-simple-table-wrap">
+            <table class="r32-simple-table">
+              <thead>
+                <tr><th>計画</th><th>配送時間</th><th>配送量</th><th>選択</th></tr>
+              </thead>
+              <tbody id="r32-plan-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="r32-card" data-r32-result>
+    <div class="r32-card-head"><h2>配送計画</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-plan-head">
+        <div>
+          <h3>避難所別の配送計画</h3>
+        </div>
+        <div class="r32-plan-summary" id="r32-bars-summary"></div>
+      </div>
+      <div class="r32-bar-legend">
+        <span><i class="r32-bar-key r32-bar-r1"></i>第1回</span>
+        <span><i class="r32-bar-key r32-bar-r2"></i>第2回</span>
+        <span><i class="r32-bar-key r32-bar-r3"></i>第3回</span>
+        <span><i class="r32-target-key"></i>目標配分率</span>
+      </div>
+      <svg id="r32-bar-chart" viewBox="0 0 980 460" role="img" aria-label="避難所別配送計画"></svg>
+      <div class="r32-round-table-wrap">
+        <table class="r32-simple-table">
+          <thead>
+            <tr><th>配送回</th><th>配送箱数</th><th>車両数</th><th>所要時間</th><th>主な配送先</th></tr>
+          </thead>
+          <tbody id="r32-round-details"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="r32-card" data-r32-result>
+    <div class="r32-card-head"><h2>追加補給・再配分</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-replan-grid" id="r32-replan-metrics"></div>
+      <div class="r32-replan-controls">
+        <label><span>再配分を行う時点</span><select id="r32-replan-round"><option value="1">第1回終了後</option><option value="2">第2回終了後</option><option value="3">第3回終了後</option></select></label>
+        <label><span>追加補給量（箱）</span><input id="r32-replenishment" type="number" min="0" max="1000" step="1" value="15"></label>
+        <label><span>次回の優先基準</span>
+          <select id="r32-next-priority">
+            <option value="time">配送時間優先</option>
+            <option value="urgency">早期供給優先</option>
+            <option value="balance">時間・早期供給の両立</option>
+          </select>
+        </label>
+        <button type="button" id="r32-replan-preview">再配分の流れを確認</button>
+      </div>
+      <p id="r32-replan-note" class="r32-replan-note"></p>
+    </div>
+  </section>
+
+  <details class="r32-detail-box" data-r32-result>
+    <summary>詳細を確認する</summary>
+    <div class="r32-detail-body">
+      <div class="r32-detail-grid" id="r32-audit"></div>
+      <div id="r32-route-details" class="r32-route-details"></div>
+    </div>
+  </details>
+</div>
+
+<style>
+#matlab-comparison.rev32-operator-ui{max-width:1440px;margin:0 auto;color:#111;font-family:var(--suita-gothic)}
+#matlab-comparison .r32-page-head{margin:0 0 18px}
+#matlab-comparison .r32-page-head h1{margin:0 0 8px;font-size:34px;font-weight:900}
+#matlab-comparison .r32-page-head p{margin:0;font-size:16px;line-height:1.6}
+#matlab-comparison .r32-card,#matlab-comparison .r32-detail-box{border:1.5px solid #000;border-radius:10px;background:#fff;overflow:hidden;margin-bottom:18px}
+#matlab-comparison .r32-card-head{padding:16px 20px;background:#e7f1f6;border-bottom:1.5px solid #000}
+#matlab-comparison .r32-card-head h2{margin:0;font-size:25px;font-weight:900;color:#173f57}
+#matlab-comparison .r32-card-body{padding:20px}
+#matlab-comparison .r32-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+#matlab-comparison .r32-summary-grid>div,#matlab-comparison .r32-picked-grid>div,#matlab-comparison .r32-replan-grid>div{border:1.2px solid #000;background:#f7fafc;border-radius:8px;padding:14px 10px;text-align:center;display:grid;gap:6px}
+#matlab-comparison small{font-size:15px;font-weight:800;color:#365569}
+#matlab-comparison strong{font-size:28px;font-weight:900;color:#154a66;line-height:1.25}
+#matlab-comparison em{font-style:normal;font-size:14px;font-weight:800;color:#45687d}
+#matlab-comparison .r32-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#matlab-comparison .r32-control-block{border:1.2px solid #000;border-radius:8px;padding:16px;background:#fff}
+#matlab-comparison .r32-block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#matlab-comparison .r32-block-head h3{margin:0;font-size:22px;font-weight:900;color:#183f57}
+#matlab-comparison .r32-inline-switch,#matlab-comparison .r32-priority-bar{display:flex;gap:8px;flex-wrap:wrap}
+#matlab-comparison .r32-inline-switch button,#matlab-comparison .r32-priority-bar button,#matlab-comparison #r32-replan-preview,#matlab-comparison .r32-mini-actions button{border:1.2px solid #000;border-radius:7px;background:#fff;padding:11px 12px;font-size:16px;font-weight:850;cursor:pointer;color:#123f57}
+#matlab-comparison .r32-inline-switch button.is-on,#matlab-comparison .r32-priority-bar button.is-on{background:#def1f5;box-shadow:inset 0 -3px 0 #1686a0}
+#matlab-comparison .r32-single-input label,#matlab-comparison .r32-replan-controls label span{display:block;margin-bottom:8px;font-size:16px;font-weight:850;color:#294d62}
+#matlab-comparison input,#matlab-comparison select{width:100%;box-sizing:border-box;height:54px;border:1.2px solid #000;border-radius:8px;padding:10px 12px;font-size:18px;font-weight:800;font-family:var(--suita-gothic);color:#111;background:#fff}
+#matlab-comparison .r32-edit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#matlab-comparison .r32-edit-cell{display:grid;gap:6px}
+#matlab-comparison .r32-edit-cell label{font-size:15px;font-weight:850;color:#35586c}
+#matlab-comparison .r32-block-note{margin:10px 0 0;font-size:14px;line-height:1.6;color:#395f74}
+#matlab-comparison .r32-mini-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#matlab-comparison .r32-comparison-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(360px,.95fr);gap:16px;align-items:start}
+#matlab-comparison .r32-plot-panel,#matlab-comparison .r32-picked-panel{border:1.2px solid #000;border-radius:8px;padding:16px;background:#fff}
+#matlab-comparison .r32-plot-panel h3,#matlab-comparison .r32-picked-panel h3,#matlab-comparison .r32-plan-head h3{margin:0 0 12px;font-size:22px;font-weight:900;color:#183f57}
+#matlab-comparison #r32-plot{display:block;width:100%;height:auto;background:#fff;border:1px solid #000;border-radius:8px}
+#matlab-comparison .r32-picked-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#matlab-comparison .r32-picked-grid strong{font-size:24px}
+#matlab-comparison .r32-reason,#matlab-comparison .r32-replan-note{margin:0 0 14px;font-size:16px;line-height:1.65;color:#365a6f;font-weight:760}
+#matlab-comparison .r32-simple-table-wrap,#matlab-comparison .r32-round-table-wrap{overflow-x:auto}
+#matlab-comparison .r32-simple-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+#matlab-comparison .r32-simple-table th,#matlab-comparison .r32-simple-table td{border:1px solid #000;padding:10px 8px;color:#21384a;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+#matlab-comparison .r32-simple-table thead th{background:#e3f0f5;font-weight:850}
+#matlab-comparison .r32-select-button{border:1px solid #000;border-radius:6px;background:#fff;padding:7px 8px;font-size:14px;font-weight:850;cursor:pointer}
+#matlab-comparison .r32-select-button.is-on{background:#def1f5}
+#matlab-comparison .r32-plan-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+#matlab-comparison .r32-plan-head p{margin:0;font-size:15px;line-height:1.6;color:#375b70}
+#matlab-comparison .r32-plan-summary{font-size:16px;font-weight:800;color:#173f57}
+#matlab-comparison .r32-bar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;font-size:15px;font-weight:800;color:#24495e}
+#matlab-comparison .r32-bar-key,#matlab-comparison .r32-target-key{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+#matlab-comparison .r32-bar-r1{background:#5fa6c7}
+#matlab-comparison .r32-bar-r2{background:#89c3dc}
+#matlab-comparison .r32-bar-r3{background:#b8dceb}
+#matlab-comparison .r32-target-key{background:linear-gradient(to right,transparent 0 20%, #c24132 20% 80%, transparent 80% 100%)}
+#matlab-comparison #r32-bar-chart{display:block;width:100%;height:auto;background:#fff;border:1px solid #000;border-radius:8px;margin-bottom:16px}
+#matlab-comparison .r32-replan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#matlab-comparison .r32-replan-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+#matlab-comparison #r32-replan-preview{height:54px}
+#matlab-comparison .r32-detail-box>summary{padding:16px 20px;background:#eaf4f8;font-size:20px;font-weight:900;color:#173f57;cursor:pointer}
+#matlab-comparison .r32-detail-body{padding:20px}
+#matlab-comparison .r32-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#matlab-comparison .r32-detail-grid>div{border:1px solid #000;background:#f7fafc;border-radius:8px;padding:12px;display:grid;gap:6px}
+#matlab-comparison .r32-detail-grid strong{font-size:22px}
+#matlab-comparison .r32-route-details{display:grid;gap:8px}
+#matlab-comparison .r32-route-line{border-bottom:1px solid #c6d8e3;padding:9px 0;font-size:16px;line-height:1.6;color:#314f61}
+@media (max-width:1100px){
+  #matlab-comparison .r32-summary-grid,#matlab-comparison .r32-control-grid,#matlab-comparison .r32-replan-grid,#matlab-comparison .r32-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #matlab-comparison .r32-comparison-layout,#matlab-comparison .r32-replan-controls{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  #matlab-comparison .r32-summary-grid,#matlab-comparison .r32-control-grid,#matlab-comparison .r32-edit-grid,#matlab-comparison .r32-picked-grid,#matlab-comparison .r32-replan-grid,#matlab-comparison .r32-detail-grid{grid-template-columns:1fr}
+  #matlab-comparison .r32-card-head h2{font-size:22px}
+  #matlab-comparison .r32-block-head{flex-direction:column;align-items:flex-start}
+  #matlab-comparison strong{font-size:24px}
+}
+</style>
+
+<script id="mc-data" type="application/json">{{ cases|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='matlab_comparison.js') }}?v=rev32-20261208-ver7"></script>{% endblock %}
