@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from '_nav_icons.html' import menu_icon %}
+{% block title %}ホーム｜吹田市救援物資配分配送支援システム{% endblock %}
+{% block content %}
+<div class="home-page home-dashboard">
+    <section class="hero-panel home-banner" aria-label="吹田市救援物資配分配送支援システムの紹介">
+        <img class="home-hero-image" src="{{ url_for('static', filename='home_hero.webp') }}?v=170" alt="吹田市の避難所に救援物資を配送するイメージ" />
+        <div class="home-banner-copy">
+          <div class="home-banner-accent" aria-hidden="true"></div>
+          <div class="home-banner-text">
+            <h1>災害時における<br>救援物資の配分・配送計画の支援</h1>
+            <p><span class="home-description-line">吹田市の避難所データを活用</span><span class="home-description-line">救援物資の配分・配送計画を支援</span></p>
+            
+          </div>
+        </div>
+    </section>
+
+
+</div>
+{% endblock %}

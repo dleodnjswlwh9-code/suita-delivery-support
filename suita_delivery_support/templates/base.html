@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}吹田市救援物資配分配送支援システム{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261208ver7">
+<link rel="stylesheet" href="{{ url_for('static', filename='ui_v7.css') }}?v=20261210ver11">
+<link rel="stylesheet" href="{{ url_for('static', filename='ui_ver11.css') }}?v=20261210ver11">
+</head>
+<body class="{% if active_page == 'home' %}home-screen{% endif %}" data-active-page="{{ active_page }}">
+<a class="v46-skip-link" href="#main-content">本文へ移動</a>
+<header class="topbar">
+    <div class="brand">吹田市救援物資配分配送支援システム</div>
+    <time class="today" id="japan-datetime" aria-label="現在の日本の日付">日付を取得中…</time>
+</header>
+
+<div class="app-shell">
+    {% from '_nav_icons.html' import menu_icon %}
+    <aside class="sidebar" aria-label="メインメニュー">
+        <a class="nav-item {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}"><span>ホーム</span></a>
+        <a class="nav-item {% if active_page == 'examples' %}active{% endif %}" href="{{ url_for('model_validation') }}" {% if active_page == 'examples' %}aria-current="page"{% endif %}><span>物資輸送例題</span></a>
+        <a class="nav-item {% if active_page == 'data' %}active{% endif %}" href="{{ url_for('public_data_page') }}" {% if active_page == 'data' %}aria-current="page"{% endif %}><span>データ</span></a>
+        <a class="nav-item {% if active_page == 'allocation' %}active{% endif %}" href="{{ url_for('allocation') }}" {% if active_page == 'allocation' %}aria-current="page"{% endif %}><span>配分計画</span></a>
+        <a class="nav-item {% if active_page == 'p0' %}active{% endif %}" href="{{ url_for('p0_page') }}" {% if active_page == 'p0' %}aria-current="page"{% endif %}><span>配送・積込条件</span></a>
+        <a class="nav-item {% if active_page == 'plan' %}active{% endif %}" href="{{ url_for('plan') }}" {% if active_page == 'plan' %}aria-current="page"{% endif %}><span>配送計画</span></a>
+        <a class="nav-item {% if active_page == 'routes' %}active{% endif %}" href="{{ url_for('routes_page') }}" {% if active_page == 'routes' %}aria-current="page"{% endif %}><span>物資輸送経路</span></a>
+        <a class="nav-item {% if active_page == 'replenishment' %}active{% endif %}" href="{{ url_for('replenishment_page') }}"><span>追加補給・再配分</span></a>
+        <a class="nav-item {% if active_page == 'results' %}active{% endif %}" href="{{ url_for('results_page') }}" {% if active_page == 'results' %}aria-current="page"{% endif %}><span>輸送結果</span></a>
+    </aside>
+
+    <main class="main-content" id="main-content">
+
+        {% block content %}{% endblock %}
+    </main>
+</div>
+<script>
+(function(){
+  const calcVersion='rev32-sigma-stop5-ui7-2t';
+  if(sessionStorage.getItem('suitaCalcVersion')!==calcVersion){['allocationPlan','p0Result','p2Result','planConditions','deliveryRoadConditions','p2RoadMode','currentHubSupply','p1DeliverySettings','p0SolveSettings','rollingProgress','citySimHistory','cityPendingReplan','p2DeltaF1','cityPlanPriority','suitaProgressMax'].forEach(k=>sessionStorage.removeItem(k));sessionStorage.setItem('suitaCalcVersion',calcVersion);}
+  const routeVersion='rev32-fullstock-multiround-2';
+  if(sessionStorage.getItem('suitaRouteVersion')!==routeVersion){sessionStorage.removeItem('p2Result');sessionStorage.setItem('suitaRouteVersion',routeVersion);}
+  const version='suita-shelters-20261105-v68';
+  if(sessionStorage.getItem('suitaDataVersion')!==version){
+    ['shelterData','shelterPositionOverridesV57','nearbyWalkData','nearbyStraightData',
+     'nearbyDeliveryPlan','allocationPlan','p0Result','p2Result','planConditions','shelterFileName','p0SolveSettings'].forEach(k=>sessionStorage.removeItem(k));
+    sessionStorage.setItem('suitaDataVersion',version);
+  }
+})();
+</script>
+<script>
+// This is the browser Maps JavaScript API, distinct from Roads/Routes server APIs.
+// The callback reports an authentication failure; Google gives the exact error
+// code only in the browser console (e.g. BillingNotEnabledMapError).
+window.showGoogleMapLoadError=function(){
+  for(const id of ['google-map','allocation-google-map','p2-google-map']){
+    const el=document.getElementById(id);
+    if(!el||el.dataset.mapLoadErrorShown==='1')continue;
+    el.dataset.mapLoadErrorShown='1';
+    const note=document.createElement('div');
+    note.className='v63-map-error';
+    note.setAttribute('role','alert');
+    note.textContent='Google Maps認証エラー：APIキー・請求設定・許可サイトを確認';
+    const a=document.createElement('a');a.href='/api/map-diagnostics';a.target='_blank';a.rel='noopener noreferrer';a.textContent=' 設定確認';note.append(a);
+    el.insertAdjacentElement('beforebegin',note);
+  }
+};
+window.gm_authFailure=function(){
+  window.showGoogleMapLoadError();
+  if(typeof window.p2GoogleMapFailure==='function')window.p2GoogleMapFailure();
+};
+</script>
+<script>
+// Punctuation is suppressed only for explanatory annotations, never numeric data.
+document.addEventListener('DOMContentLoaded', () => {
+  function cleanHelp(root) {
+    if (!root || root.nodeType !== 1) return;
+    const selectors = '.condition-tooltip,.r32-help-text,[role="tooltip"],[data-ex-tooltip]';
+    const items = root.matches?.(selectors) ? [root] : [];
+    items.push(...(root.querySelectorAll?.(selectors) || []));
+    for (const el of items) {
+      if (el.hasAttribute('data-ex-tooltip')) {
+        const original=el.getAttribute('data-ex-tooltip');
+        const clean=original.replaceAll('。', '');
+        if (clean !== original) el.setAttribute('data-ex-tooltip', clean);
+      } else if (el.childElementCount === 0) {
+        const original=el.textContent;
+        const clean=original.replaceAll('。', '');
+        if (clean !== original) el.textContent=clean;
+      }
+    }
+  }
+  cleanHelp(document.body);
+  new MutationObserver(records => {
+    for (const rec of records) {
+      // Covers later tooltip text updates without observing the entire document's text.
+      const target=rec.target;
+      if (target.nodeType===1 && target.matches?.('.condition-tooltip,.r32-help-text,[role="tooltip"]')) cleanHelp(target);
+      for (const node of rec.addedNodes) if(node.nodeType===1) cleanHelp(node);
+    }
+  }).observe(document.body, {childList:true,subtree:true});
+});
+</script>
+<script src="{{ url_for('static', filename='header_clock.js') }}?v=2" defer></script>
+<script src="{{ url_for('static', filename='v75_ui.js') }}?v=78"></script>
+<script src="{{ url_for('static', filename='city_priority.js') }}?v=16"></script>
+<script src="{{ url_for('static', filename='city_flow.js') }}?v=14"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

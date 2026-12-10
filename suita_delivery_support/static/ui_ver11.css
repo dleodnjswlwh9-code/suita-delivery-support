@@ -1,0 +1,51 @@
+/* ver11: Home, navigation labels, and header date readability */
+@media(min-width:861px){
+  body.home-screen .sidebar,body:not(.home-screen) .sidebar{padding:15px 9px!important}
+  body.home-screen .nav-item,body:not(.home-screen) .nav-item{
+    font-size:clamp(21px,1.37vw,24px)!important;
+    font-weight:700!important;
+    min-height:64px!important;padding:13px 12px!important;line-height:1.35!important;
+    word-break:keep-all!important;white-space:normal!important;
+  }
+  .home-screen .app-shell{grid-template-columns:290px minmax(0,1fr)!important}
+  body:not(.home-screen) .app-shell{grid-template-columns:270px minmax(0,1fr)!important}
+}
+@media(min-width:861px) and (max-width:1150px){
+  .home-screen .app-shell,body:not(.home-screen) .app-shell{grid-template-columns:242px minmax(0,1fr)!important}
+  body.home-screen .nav-item,body:not(.home-screen) .nav-item{font-size:20px!important}
+}
+@media(max-width:860px){
+  body.home-screen .sidebar .nav-item,body:not(.home-screen) .sidebar .nav-item{font-size:19px!important;min-height:50px!important;white-space:nowrap!important;padding:9px 14px!important}
+}
+.topbar .today,.home-screen .topbar .today,body:not(.home-screen) .topbar .today{
+  display:block!important;
+  font-family:"Meiryo","Yu Gothic","Noto Sans CJK JP",sans-serif!important;
+  font-size:clamp(20px,1.32vw,24px)!important;font-weight:700!important;letter-spacing:0!important;
+  line-height:1.4!important;white-space:nowrap!important;
+}
+@media(max-width:1100px){
+  .topbar .today,.home-screen .topbar .today,body:not(.home-screen) .topbar .today{font-size:18px!important}
+}
+@media(max-width:650px){
+  .topbar .today,.home-screen .topbar .today,body:not(.home-screen) .topbar .today{font-size:17px!important}
+}
+/* Avoid a duplicated home navigation/flow grid. The left menu remains the navigation. */
+.home-dashboard.home-page{display:block!important;min-height:0!important;height:auto!important;grid-template-rows:none!important}
+.home-dashboard .home-banner{margin:0!important;max-width:100%!important}
+.home-dashboard .home-banner-copy{width:min(72%,940px)!important;gap:17px!important}
+.home-dashboard .home-banner-text h1{font-size:clamp(32px,2.75vw,46px)!important;line-height:1.37!important;margin-bottom:22px!important}
+.home-dashboard .home-banner-text p{font-size:clamp(21px,1.55vw,26px)!important;line-height:1.55!important;font-weight:500!important;max-width:none!important;text-wrap:initial!important;word-break:keep-all!important;letter-spacing:0!important}
+.home-dashboard .home-description-line{display:block!important;white-space:nowrap!important}
+@media(min-width:761px) and (max-width:1350px){
+  .home-dashboard .home-banner-copy{width:min(76%,940px)!important}
+  .home-dashboard .home-banner-text p{font-size:clamp(19px,1.55vw,23px)!important}
+  .home-dashboard .home-banner-text h1{font-size:clamp(29px,2.5vw,38px)!important}
+}
+@media(max-width:760px){
+  .home-dashboard .home-banner-copy{width:100%!important;padding:19px!important}
+  .home-dashboard .home-banner-text h1{font-size:clamp(25px,5vw,31px)!important;margin-bottom:14px!important}
+  .home-dashboard .home-banner-text p{font-size:clamp(17px,3.4vw,21px)!important;line-height:1.5!important}
+  .home-dashboard .home-description-line{white-space:normal!important}
+}
+
+@media(max-width:760px){.home-screen .home-dashboard .home-banner{height:clamp(260px,74vw,300px)!important;min-height:260px!important}}
