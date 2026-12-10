@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}輸送結果｜吹田市救援物資配分配送支援システム{% endblock %}
+{% block content %}
+<section class="result-v35 result-v23" aria-label="選択した輸送計画の結果">
+  <header class="result-v35-heading">
+    <div><h1>輸送結果</h1><p>選択した計画の概要</p></div>
+    <a href="{{ url_for('routes_page') }}" class="result-v35-link">物資輸送経路を確認</a>
+  </header>
+  <div id="result-v35-empty" class="result-v35-empty" hidden>
+    <strong>輸送計画がまだ計算されていません。</strong>
+    <div><a href="{{ url_for('allocation') }}">配分計画へ</a><a href="{{ url_for('routes_page') }}">物資輸送経路へ</a></div>
+  </div>
+  <div id="result-v35-body" hidden>
+    <section class="result-v23-hero" aria-label="主要な計算結果">
+      <div class="result-v23-intro"><span>計画した輸送の概要</span><strong id="rv-plan-status">配送計画</strong></div>
+      <div class="result-v23-metrics">
+        <div class="result-v23-metric primary"><span>計画配送量</span><strong id="rv-kits">—</strong><small id="rv-weight">—</small></div>
+        <div class="result-v23-metric"><span>目標供給率に達する避難所</span><strong id="rv-reached">—</strong><small id="rv-visited">—</small></div>
+        <div class="result-v23-metric"><span>配送完了時間（計画）</span><strong id="rv-f2">—</strong><small>各回の最終帰着時間の合計</small></div>
+        <div class="result-v23-metric"><span>配送後の不足量</span><strong id="rv-shortage">—</strong><small>避難所の必要量に対する不足</small></div>
+      </div>
+    </section>
+    <section class="p2-panel result-v23-coverage" aria-label="配送後の供給状況">
+      <div class="result-v23-coverage-top"><h2>配送後の供給状況</h2><strong id="rv-coverage">—</strong></div>
+      <div class="result-v23-bar-track" role="progressbar" aria-label="配送後の必要量充足率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rv-coverage-track"><div id="rv-coverage-bar"></div></div>
+      <p id="rv-coverage-note">避難所の既存在庫と計画配送量から算出</p>
+    </section>
+    <div class="result-v23-two">
+      <section class="p2-panel result-v23-round-section">
+        <div class="p2-row-title"><h2>配送回ごとの計画</h2><span id="rv-round-count" class="p2-small-status"></span></div>
+        <div class="result-v23-rounds" id="rv-rounds"></div>
+      </section>
+      <section class="p2-panel result-v23-conditions">
+        <h2>計画の条件</h2>
+        <dl class="result-v35-dl">
+          <div><dt>選択基準</dt><dd id="rv-priority">—</dd></div>
+          <div><dt>目標供給率</dt><dd id="rv-target">—</dd></div>
+          <div><dt>配送先避難所</dt><dd id="rv-target-count">—</dd></div>
+          <div><dt>使用車両・配送回数</dt><dd id="rv-vehicles">—</dd></div>
+          <div><dt>拠点別配送量</dt><dd id="rv-hubs">—</dd></div>
+          <div><dt>所要時間の算定</dt><dd id="rv-f2-source">—</dd></div>
+        </dl>
+      </section>
+    </div>
+    <details class="p2-panel result-v23-detail" id="rv-vehicle-details">
+      <summary><span>車両別配送一覧</span><span><span id="rv-route-count"></span><span class="result-v23-summary-arrow" aria-hidden="true"></span></span></summary>
+      <div class="p2-table-scroll"><table class="p2-table result-v35-table"><thead><tr><th>配送回</th><th>車両</th><th>拠点</th><th>訪問順</th><th>配送量（人日分）</th><th>所要時間</th></tr></thead><tbody id="rv-rows"></tbody></table></div>
+    </details>
+  </div>
+  <details class="p2-panel result-v23-detail result-v23-history" id="city-route-history">
+    <summary><span>過去の輸送計画</span><span><span id="rv-history-count">—</span><span class="result-v23-summary-arrow" aria-hidden="true"></span></span></summary>
+    <div class="p2-table-scroll"><table class="p2-table"><thead><tr><th>配送回</th><th>優先基準</th><th>計画配送量</th><th>計画時間</th><th>確認</th></tr></thead><tbody id="city-history-body"></tbody></table></div>
+    <div id="city-history-detail" class="result-v23-history-details" hidden></div>
+  </details>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const html=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+ const fmt=n=>Number(n).toLocaleString('ja-JP',{maximumFractionDigits:1});
+ const get=k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch{return null}};
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+ const p1=get('allocationPlan'),saved=get('p2Result'),settings=get('p1DeliverySettings');
+ const settingsMatch=!!settings&&Number(settings.t2)===Number(p1?.p1DeliverySettings?.vehicles?.[0]?.count)&&Number(settings.trips)===Number(p1?.p1DeliverySettings?.trips)&&Number(settings.delta)===Number(p1?.p1DeliverySettings?.delta);
+ const valid=!!p1&&settingsMatch&&!!saved?.result&&saved.p1CreatedAt===p1.createdAt;
+ const history=get('citySimHistory')||[];
+ const historicalTable=$('city-history-body');
+ set('rv-history-count',`${history.length}回分`);
+ historicalTable.innerHTML=history.length?history.map((entry,index)=>`<tr><td>第${html(entry.period)}回</td><td>${html(window.CityPriority?.labels?.[entry.priority]||entry.priority||'—')}</td><td>${fmt(entry.deliveredKits)} 人日分</td><td>${fmt(entry.plannedMinutes)}分</td><td><button type="button" class="result-v23-history-button" data-history="${index}">内容を表示</button></td></tr>`).join(''):'<tr><td colspan="5">保存された計画はありません。</td></tr>';
+ historicalTable.addEventListener('click',ev=>{
+   const btn=ev.target.closest('button[data-history]');if(!btn)return;
+   const h=history[Number(btn.dataset.history)];if(!h)return;
+   const detail=$('city-history-detail');detail.hidden=false;
+   detail.innerHTML=`<h3>第${html(h.period)}回の計画内容</h3><p>優先基準：${html(window.CityPriority?.labels?.[h.priority]||h.priority||'—')}  /  計画配送量 ${fmt(h.deliveredKits)}人日分  /  ${fmt(h.plannedMinutes)}分</p><div class="p2-table-scroll"><table class="p2-table"><thead><tr><th>車両</th><th>拠点</th><th>訪問順</th><th>配送量</th><th>時間</th></tr></thead><tbody>${(h.routes||[]).map(rt=>`<tr><td>${html(rt.truck)}号車</td><td>${rt.hub===0?'北部':'南部'}</td><td>${html((rt.stops||[]).map(x=>x.name).join(' → '))}</td><td>${fmt(rt.kits)} 人日分</td><td>${fmt(rt.timeMin)}分</td></tr>`).join('')}</tbody></table></div>`;
+   btn.setAttribute('aria-expanded','true');detail.scrollIntoView?.({block:'nearest',behavior:'smooth'});
+ });
+ if(!valid){$('result-v35-empty').hidden=false;return}
+ const r=saved.result;
+  const shelters=Array.isArray(r.shelters)?r.shelters:[];
+ const totalDemand=shelters.reduce((a,s)=>a+Math.max(0,Number(s.demandKits)||0),0);
+ const totalCovered=shelters.reduce((a,s)=>a+Math.min(Math.max(0,Number(s.demandKits)||0),Math.max(0,(Number(s.stockKits)||0)+(Number(s.deliveredKits)||0))),0);
+ const remaining=shelters.reduce((a,s)=>a+Math.max(0,(Number(s.demandKits)||0)-(Number(s.stockKits)||0)-(Number(s.deliveredKits)||0)),0);
+ const reached=shelters.filter(s=>Number(s.demandKits)>0&&((Number(s.stockKits)||0)+(Number(s.deliveredKits)||0))/Number(s.demandKits)+1e-8>=Number(r.targetRate)).length;
+ const coverage=totalDemand>0?Math.max(0,Math.min(100,100*totalCovered/totalDemand)):null;
+ $('result-v35-body').hidden=false;
+ set('rv-kits',`${fmt(r.deliveredKits)} 人日分`);
+ set('rv-weight',`${fmt(Number(r.deliveredKits)*4.5)} kg`);
+ set('rv-reached',`${fmt(reached)} / ${fmt(shelters.filter(s=>Number(s.demandKits)>0).length)}か所`);
+ set('rv-visited',`今回の訪問先：${fmt(r.visitedShelters)}か所`);
+ const f2=Number(r.f2Minutes),roundedMinutes=Math.round(f2);
+ set('rv-f2',Number.isFinite(f2)?(roundedMinutes>=60?`${Math.floor(roundedMinutes/60)}時間${roundedMinutes%60}分`:`約${fmt(f2)}分`):'—');
+ set('rv-shortage',`${fmt(remaining)} 人日分`);
+ set('rv-plan-status',`第${fmt(p1.planningPeriod||1)}回からの計画`);
+ set('rv-coverage',coverage===null?'算出不可':`${coverage.toFixed(1)}%`);
+ $('rv-coverage-bar').style.width=`${coverage||0}%`;
+ $('rv-coverage-track').setAttribute('aria-valuenow',String(Math.round(coverage||0)));
+ set('rv-coverage-note',`必要量 ${fmt(totalDemand)}人日分  /  充足量 ${fmt(totalCovered)}人日分（既存在庫を含む）`);
+ set('rv-priority',saved.priority==='manual'?'手動選択':window.CityPriority?.labels?.[saved.priority]||window.CityPriority?.labels?.time||'配送時間を優先');
+ set('rv-target',`${Math.round(100*Number(r.targetRate))}%`);
+ set('rv-target-count',`${fmt(r.shelterCount)}か所`);
+ set('rv-vehicles',`${r.usedTrucks}台・${r.usedRounds}回`);
+ const hub=r.hubOutgoingKits;
+ set('rv-hubs',Array.isArray(hub)&&hub.length===2?`北 ${fmt(hub[0])}  /  南 ${fmt(hub[1])} 人日分`:'内訳未取得');
+ set('rv-f2-source',r.roadTimeSource==='google-routes-traffic-aware'?'Google道路時間（交通情報反映）':'設定速度20km/hに基づく推定');
+ const rounds=[...new Set((r.routes||[]).map(q=>Number(q.round)))].filter(n=>Number.isFinite(n)).sort((a,b)=>a-b);
+ set('rv-round-count',`${rounds.length}回`);
+ $('rv-rounds').innerHTML=rounds.length?rounds.map(n=>{
+   const these=r.routes.filter(q=>Number(q.round)===n);
+   const total=these.reduce((a,q)=>a+(Number(q.kits)||0),0);
+   const mins=Math.max(0,...these.map(q=>Number(q.timeMin)||0));
+   const vehicles=new Set(these.map(q=>`${q.hub}-${q.truck}`)).size;
+   return `<div class="result-v23-round"><div class="result-v23-round-label"><strong>第${n}回</strong><span>${vehicles}台</span></div><strong class="result-v23-round-kits">${fmt(total)} 人日分</strong><span class="result-v23-round-time">約${fmt(mins)}分</span></div>`;
+ }).join(''):'<p>配送回がありません。</p>';
+ set('rv-route-count',`${(r.routes||[]).length} 出動`);
+ $('rv-rows').innerHTML=(r.routes||[]).map(rt=>{
+   const seq=(rt.stops||[]).map(s=>s.name).join(' → ');
+   return `<tr><td>第${html(rt.round)}回</td><td>${html(rt.truck)}号車</td><td>${rt.hub===0?'北部':'南部'}</td><td class="result-v35-sequence" title="${html(seq)}">${html(seq)}</td><td>${fmt(rt.kits)} 人日分</td><td>${fmt(rt.timeMin)}分</td></tr>`;
+ }).join('');
+})();
+</script>
+{% endblock %}
