@@ -1,0 +1,21 @@
+/* ver13: accessible explanatory popovers, chosen 5 min, 1.5x dividers */
+#matlab-comparison .r32-block-head{justify-content:flex-start!important;gap:10px!important}
+#matlab-comparison .r32-block-head .r32-inline-switch{margin-left:auto!important}
+#matlab-comparison .r32-help-area{display:inline-flex;position:relative;align-items:center;flex:none}
+#matlab-comparison .r32-help-icon{display:inline-flex!important;justify-content:center!important;align-items:center!important;width:27px!important;height:27px!important;min-height:27px!important;padding:0!important;border:2px solid #176d91!important;border-radius:50%!important;color:#176d91!important;background:#fff!important;font-size:17px!important;font-weight:700!important;line-height:1!important;cursor:help!important}
+#matlab-comparison .r32-help-pop{position:absolute;z-index:120;left:0;top:calc(100% + 9px);min-width:max-content;max-width:calc(100vw - 38px);display:none;padding:10px 15px;border:2px solid #718e9c;border-radius:7px;background:white;color:#111;font-size:17px;font-weight:400;white-space:nowrap;line-height:1.4;box-shadow:0 4px 12px #0002}
+#matlab-comparison .r32-help-area:hover .r32-help-pop,#matlab-comparison .r32-help-area:focus-within .r32-help-pop{display:block}
+#matlab-comparison .r32-fixed-chip{display:flex!important;align-items:center!important;justify-content:center!important;background:#176d91!important;border:2px solid #176d91!important;color:white!important;min-height:56px!important;font-size:22px!important;font-weight:600!important;border-radius:8px!important}
+#matlab-comparison .r32-inline-switch button.is-on{background:#176d91!important;border-color:#176d91!important;color:white!important;font-weight:600!important}
+#matlab-comparison .r32-priority-bar button.is-on{background:#b43d3c!important;border-color:#b43d3c!important;color:white!important}
+#matlab-comparison .r32-replan-result[hidden]{display:none!important}
+#matlab-comparison .r32-replan-result{border-top:2px solid #9aaab2;margin-top:20px;padding-top:16px}
+#matlab-comparison .r32-replan-result h3{font-size:25px!important;color:#111!important;font-weight:700!important;margin:0 0 13px!important}
+#matlab-comparison #r32-replan-result-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#eff3f5;margin-bottom:16px;border-radius:7px}
+#matlab-comparison #r32-replan-result-metrics>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90px;gap:7px;border-right:2px solid #97a8b1;padding:10px 12px;text-align:center}
+#matlab-comparison #r32-replan-result-metrics>div:last-child{border-right:0}
+#matlab-comparison #r32-replan-result-metrics span{font-size:18px;color:#111;font-weight:400}
+#matlab-comparison #r32-replan-result-metrics strong{font-size:25px;color:#111;font-weight:700}
+#matlab-comparison :is(.r32-card-head,.r32-plot-panel,.r32-picked-panel,.r32-setting-panel,.r32-setting-mini){border-width:2px!important}
+#matlab-comparison :is(.r32-edit-table th,.r32-edit-table td,.r32-round-table th,.r32-round-table td){border-width:2px!important}
+@media(max-width:780px){#matlab-comparison .r32-block-head{flex-wrap:wrap!important}#matlab-comparison .r32-block-head .r32-inline-switch{margin-left:0!important}#matlab-comparison #r32-replan-result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#matlab-comparison #r32-replan-result-metrics>div:nth-child(2){border-right:0}#matlab-comparison #r32-replan-result-metrics>div:nth-child(-n+2){border-bottom:2px solid #97a8b1}}

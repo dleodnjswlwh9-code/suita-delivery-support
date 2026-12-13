@@ -1,0 +1,12 @@
+/* Shared operator conventions / ver13. Retain prior home and MATLAB example layouts. */
+:root{--suita-v13-border:#8b9da7;--suita-v13-font:"Meiryo","Yu Gothic","Noto Sans CJK JP",sans-serif}
+body .sidebar{border-right-width:2px!important}
+body .sidebar .nav-item{font-family:var(--suita-v13-font)!important;font-size:clamp(19px,1.3vw,23px)!important;color:#111!important;font-weight:500!important;min-height:60px}
+body .sidebar .nav-item.active{color:#111!important;font-weight:800!important;border-left-width:6px!important}
+body .topbar .today{font-family:var(--suita-v13-font)!important;font-size:clamp(19px,1.3vw,24px)!important;font-weight:500!important;color:#fff!important}
+body .main-content :is(.v53-data-page,.allocation-page,.p70-page,.plan-page,.p2-ui,.city-replan-page,.results-page) :is(.p2-panel,.v24-card,.p69-card,.map-card,.upload-card,.vehicle-card){border-width:2px!important}
+body .main-content :is(.v53-data-page,.allocation-page,.p70-page,.plan-page,.p2-ui,.city-replan-page,.results-page) :is(table th,table td){border-width:1.5px!important;border-color:var(--suita-v13-border)!important}
+body .main-content :is(.v53-data-page,.allocation-page,.p70-page,.plan-page,.p2-ui,.city-replan-page,.results-page) :is(hr,.section-divider){border-width:2px!important;border-color:var(--suita-v13-border)!important}
+/* Override the old example-only blue <span> rule as well as the anchor. */
+body .sidebar .nav-item:not(.active) span,
+body[data-active-page="examples"] .sidebar .nav-item:not(.active) span{color:#111!important}

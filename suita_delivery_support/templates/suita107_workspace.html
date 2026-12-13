@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}｜吹田市救援物資配分配送支援システム{% endblock %}
+{% block content %}
+<section class="s107-workspace" id="s107-root" data-stage="{{ stage }}">
+  <header class="s107-heading"><div><h1>{{ page_title }}</h1><div class="s107-data-badge"><b>107代表点</b><span>123避難所を集約 / 北部52点・南部55点</span></div></div>
+    <a class="s107-legacy-link" href="{{ url_for('suita107_legacy', stage=stage) }}">従来モデルを開く</a></header>
+  <div class="s107-choices" id="s107-choice-bar">
+    <label>供給条件 <select id="s107-condition" aria-label="供給条件"><option value="A">条件A・在庫60%</option><option value="B">条件B・在庫70%</option><option value="C">条件C・在庫70%／目標80%</option></select></label>
+    <label>配送方針 <select id="s107-policy" aria-label="配送方針"><option value="balanced">公平性と緊急度</option><option value="early">緊急度優先</option><option value="time">配送順序優先</option></select></label>
+    <div class="s107-model-note" title="添付107点データを使った整数配分と道路時間に基づく近傍順巡回　Rev32の最適解ではありません"><b>参考計算</b><span>非劣解の厳密最適化ではありません</span></div>
+  </div>
+  <div class="s107-loading" id="s107-status" aria-live="polite">107代表点データを読み込んでいます</div>
+  <div class="s107-main" id="s107-content"></div>
+</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='suita107.css') }}?v=20261213-v13">
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='suita107.js') }}?v=20261213-v13" defer></script>{% endblock %}

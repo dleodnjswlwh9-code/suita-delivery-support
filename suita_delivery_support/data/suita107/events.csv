@@ -1,0 +1,8 @@
+﻿event,parameter,value,D1,D2,note
+base,none,,,,変化なし
+A,travel_time_factor,2,西山田小,吹田第二小,対象学区の配送先に出入りする移動時間を2倍（points.csv の event_AC_target=1）
+C,demand_factor,1.3,西山田小,吹田第二小,対象学区の需要×1.3を切り上げ
+D,replenishment_boxes,0.1,381,387,担当初期需要×0.1の切り捨て。第1回帰着後に拠点に到着
+ACD,A+C+D,,,,A・C・Dを同時に適用
+F,failed_vehicles,0.2,supply.csv,supply.csv,拠点別車両数×0.2の四捨五入。第2・3回で使用不可
+all,timing,,,,いずれも第1回の帰着後に発生

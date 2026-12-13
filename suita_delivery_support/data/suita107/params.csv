@@ -1,0 +1,18 @@
+﻿name,value,unit,note
+box_persons,10,人/箱,需要＝ceil(受入人数/10)
+vehicle_capacity,100,箱/台・回,
+max_rounds,3,回,感度計算では事象後に第4回を追加
+load_factor_for_fleet,0.9,,台数算定のみ。台数＝ceil(在庫/(100×3×0.9))
+delta_min_delivery,1,箱,δ
+Delta,0,,Δ
+rho,0.0001,,ρ
+speed,20,km/h,移動時間＝距離×3分/km
+loading_time,5,分/回,拠点での積込
+unloading_time,0.5,分/箱,
+stop_time,5,分/訪問,σs
+line_detour_factor,1.3,,比較用：直線距離×1.3
+gamma_uniform,1,,
+a2_uniform_control,0.85,,追加比較③の一律目標
+a2_individual_rule,0.80+0.10*(d-4)/247,,小数第2位に丸める（points.csv の a2_individual）
+aspiration_step_49,0.1,,4.9項の引き上げ刻み
+high_urgency_group,GDEA rank<=28,,共通の評価群
