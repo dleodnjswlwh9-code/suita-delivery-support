@@ -1,0 +1,41 @@
+/* ver14: ver12's original layout; only the 配送計画 representative map is replaced. */
+body .main-content .plan-page .suita107-card{border:1.7px solid #7d8d98!important;border-radius:9px!important;box-shadow:none!important;min-width:0!important;}
+body .main-content .plan-page .suita107-card .map-title-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;flex-wrap:wrap!important;padding:12px 16px!important;}
+body .main-content .plan-page .suita107-inline-summary{display:flex!important;align-items:center!important;gap:22px!important;flex-wrap:wrap!important;color:#111!important;font-size:18px!important;font-weight:400!important;}
+body .main-content .plan-page .suita107-inline-summary b{font-size:21px!important;font-weight:700!important;color:#111!important;}
+body .main-content .plan-page .suita107-toolbar{display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important;padding:14px 16px!important;border-top:1.2px solid #adb9c0!important;border-bottom:1.2px solid #adb9c0!important;min-width:0!important;}
+body .main-content .plan-page .suita107-toolbar label{font-size:19px!important;white-space:nowrap!important;color:#111!important;font-weight:700!important;}
+body .main-content .plan-page .suita107-toolbar input{min-width:240px!important;flex:1 1 270px!important;max-width:520px!important;font-size:18px!important;}
+body .main-content .plan-page .suita107-toolbar #nearby-distance-message{font-size:17px!important;font-weight:400!important;line-height:1.4!important;color:#111!important;min-width:0!important;}
+body .main-content .plan-page .suita107-map-layout{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(330px,.8fr)!important;gap:16px!important;align-items:stretch!important;padding:16px!important;min-width:0!important;}
+body .main-content .plan-page .suita107-map-layout .nearby-portrait-map{min-height:560px!important;min-width:0!important;margin:0!important;overflow:hidden!important;}
+body .main-content .plan-page .suita107-map-layout #google-map{min-height:560px!important;height:100%!important;width:100%!important;}
+body .main-content .plan-page .suita107-results{display:flex!important;flex-direction:column!important;gap:11px!important;min-width:0!important;max-height:560px!important;overflow:hidden!important;}
+body .main-content .plan-page .suita107-results .nearby-results-title{font-size:20px!important;font-weight:700!important;color:#111!important;}
+body .main-content .plan-page .suita107-list{display:flex!important;flex:1!important;flex-direction:column!important;gap:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0!important;max-height:none!important;min-height:0!important;}
+body .main-content .plan-page .suita107-result{width:100%!important;display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;border:0!important;border-bottom:1px solid #afb9bf!important;border-radius:0!important;background:#fff!important;color:#111!important;text-align:left!important;padding:13px 10px!important;min-height:70px!important;cursor:pointer!important;}
+body .main-content .plan-page .suita107-result:hover,body .main-content .plan-page .suita107-result.is-focused{background:#e9f1f5!important;}
+body .main-content .plan-page .suita107-result-number{font-size:21px!important;font-weight:700!important;color:#111!important;text-align:center!important;}
+body .main-content .plan-page .suita107-result-main{display:flex!important;flex-direction:column!important;min-width:0!important;gap:4px!important;}
+body .main-content .plan-page .suita107-result-main strong{font-size:19px!important;font-weight:500!important;color:#111!important;line-height:1.4!important;word-break:keep-all!important;overflow-wrap:anywhere!important;}
+body .main-content .plan-page .suita107-result-main small{font-size:16px!important;font-weight:400!important;color:#111!important;}
+body .main-content .plan-page .suita107-popup ul{margin:7px 0!important;padding-left:21px!important;max-height:160px!important;overflow:auto!important;}
+@media(max-width:1050px){
+ body .main-content .plan-page .suita107-map-layout{grid-template-columns:1fr!important;}
+ body .main-content .plan-page .suita107-map-layout .nearby-portrait-map,body .main-content .plan-page .suita107-map-layout #google-map{height:460px!important;min-height:460px!important;}
+ body .main-content .plan-page .suita107-results{max-height:340px!important;}
+}
+@media(max-width:650px){
+ body .main-content .plan-page .suita107-inline-summary{gap:10px 18px!important;font-size:16px!important;}
+ body .main-content .plan-page .suita107-inline-summary b{font-size:18px!important;}
+ body .main-content .plan-page .suita107-toolbar{padding:12px!important;}
+ body .main-content .plan-page .suita107-toolbar input{min-width:0!important;flex-basis:100%!important;}
+ body .main-content .plan-page .suita107-toolbar #nearby-distance-message{font-size:16px!important;}
+ body .main-content .plan-page .suita107-map-layout{padding:10px!important;gap:12px!important;}
+ body .main-content .plan-page .suita107-map-layout .nearby-portrait-map,body .main-content .plan-page .suita107-map-layout #google-map{min-height:350px!important;height:350px!important;}
+}
+/* When Google Maps is not configured, do not reserve a blank map-sized panel. */
+body .main-content .plan-page .suita107-map-layout:has(.api-warning){display:block!important;}
+body .main-content .plan-page .suita107-map-layout .nearby-portrait-map:has(.api-warning){height:auto!important;min-height:0!important;width:100%!important;margin:0 0 12px!important;}
+body .main-content .plan-page .suita107-map-layout:has(.api-warning) .suita107-results{max-height:470px!important;width:100%!important;}
+body .main-content .plan-page .suita107-map-layout:has(.api-warning) .suita107-list{max-height:400px!important;}
