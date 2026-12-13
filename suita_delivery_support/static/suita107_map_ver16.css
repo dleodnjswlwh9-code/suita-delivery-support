@@ -1,0 +1,25 @@
+/* ver16: Google Maps is the primary representation of the provided 107 points */
+body .main-content .plan-page .suita107-card .suita107-map-layout{
+ display:block!important;padding:15px!important;width:100%!important;max-width:100%!important;
+}
+body .main-content .plan-page .suita107-card .suita107-map-layout .nearby-portrait-map,
+body .main-content .plan-page .suita107-card .suita107-map-layout #google-map{
+ width:100%!important;height:clamp(440px,57vh,680px)!important;
+ min-height:440px!important;max-height:680px!important;margin:0!important;
+}
+body .main-content .plan-page .suita107-card .suita107-toolbar{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:11px 16px!important;gap:12px!important;flex-wrap:wrap!important;
+ border-top:1.5px solid #8d9da6!important;border-bottom:0!important;
+}
+body .main-content .plan-page .suita107-map-key{font-size:17px!important;font-weight:400!important;color:#111!important;display:flex;align-items:center;gap:9px}
+body .main-content .plan-page .suita107-map-key i{display:inline-block;width:13px;height:13px;background:#246ea9;border-radius:50%;border:1px solid #134b70}
+body .main-content .plan-page .suita107-card .suita107-map-layout:has(.api-warning) .nearby-portrait-map{
+ min-height:0!important;height:auto!important;max-height:none!important;
+}
+@media(max-width:650px){
+ body .main-content .plan-page .suita107-card .suita107-map-layout{padding:10px!important}
+ body .main-content .plan-page .suita107-card .suita107-map-layout .nearby-portrait-map,
+ body .main-content .plan-page .suita107-card .suita107-map-layout #google-map{height:420px!important;min-height:420px!important}
+ body .main-content .plan-page .suita107-card .suita107-toolbar{padding:10px!important}
+}
