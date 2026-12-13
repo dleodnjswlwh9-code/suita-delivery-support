@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}輸送例題・MATLAB検証結果{% endblock %}
+{% block content %}
+<section class="p69-page ref-page" id="ref-page">
+<header class="p69-head"><h1>輸送例題｜MATLAB検証結果</h1><p>6避難所の例題で、配分・配送モデルの特徴を確認します。</p><a href="{{ url_for('interactive_example') }}">条件を設定して配送する例題へ</a></header>
+<section class="p69-card"><div class="ref-label">保存済みのMATLAB計算結果を表示（新規計算ではありません）</div><p>拠点1か所・車両2台（各10箱）・初期在庫40箱・最大3回配送・最小1箱・ρ＝0.0001</p><div class="ref-tabs" id="ref-tabs"><button data-tab="basic">基本例題・緊急度</button><button data-tab="delta">許容幅 Δ</button><button data-tab="keep">総量下限</button><button data-tab="roll">追加補給・再計画</button></div></section>
+<section class="p69-card"><h2 id="ref-title"></h2><p id="ref-summary"></p><div id="ref-options" class="ref-options"></div><div id="ref-overview"></div></section>
+<section class="p69-card" id="ref-details"><h2>候補計画の比較・選択</h2><p id="ref-condition"></p><div class="ref-split"><svg id="ref-chart" viewBox="0 0 510 300" role="img" aria-label="非劣解のF2・F3比較"></svg><div class="ref-scroll" id="ref-front"></div></div><div id="ref-choice" class="ref-summary"></div><h3>選択計画の配送量・供給率</h3><div class="ref-scroll" id="ref-alloc"></div><h3>車両別の配送経路（計画）</h3><div class="ref-scroll" id="ref-routes"></div><p class="ref-source" id="ref-source"></p></section>
+</section>
+<style>
+.ref-page{max-width:1500px;margin:auto;color:#183650}.ref-page .p69-card{margin-bottom:16px}.ref-page h2{font-size:22px;color:#183650}.ref-page h3{margin:20px 0 8px}.ref-label{font-weight:700;color:#345b7c}.ref-tabs,.ref-options{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.ref-tabs button,.ref-options button{font:inherit;font-size:14px;color:#21496d;border:1px solid #c4d4e5;border-radius:6px;background:white;padding:10px 16px;cursor:pointer}.ref-tabs button.on,.ref-options button.on{background:#1d4e7e;color:white}.ref-split{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}.ref-split svg{width:100%;background:#f6f9fc;border:1px solid #d6e3ef;border-radius:6px}.ref-scroll{overflow:auto}.ref-page table{border-collapse:collapse;width:100%;font-size:14px}.ref-page td,.ref-page th{border:1px solid #d4e0ec;padding:9px 8px;text-align:center}.ref-page th{background:#e9f0f7;white-space:nowrap}.ref-page tr.selected td{background:#e5effb;font-weight:bold}.ref-page tr.rec td:first-child{color:#1d5f9a;font-weight:bold}.ref-page tr[data-plan]{cursor:pointer}.ref-summary{margin:16px 0;padding:14px;background:#edf4fa;border-left:4px solid #285e8f;font-weight:700;line-height:1.6}.ref-source{font-size:12px;color:#526b82;overflow-wrap:anywhere}.ref-flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:12px 0}.ref-flow>div{background:#edf4fa;padding:14px;flex:1;min-width:180px;border:1px solid #d4e0ec;border-radius:6px}.ref-flow b{display:block;font-size:21px;margin:8px 0}.ref-page p{line-height:1.6}@media(max-width:900px){.ref-split{grid-template-columns:1fr}}
+</style>
+<script id="ref-data" type="application/json">{{ cases|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='matlab_results.js') }}?v=2"></script>{% endblock %}

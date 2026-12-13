@@ -1,0 +1,50 @@
+/* ver15: stable navigation colors and 107-representative context, without changing
+   existing page layouts, Google Maps, route rendering or optimization forms. */
+body[data-active-page] .sidebar .nav-item,
+body[data-active-page] .sidebar .nav-item span,
+body[data-active-page] .sidebar .nav-item:not(.active),
+body[data-active-page] .sidebar .nav-item:not(.active) span,
+body[data-active-page] .sidebar .nav-item:visited,
+body[data-active-page] .sidebar .nav-item:visited span,
+body[data-active-page] .sidebar .nav-item:hover span,
+body[data-active-page] .sidebar .nav-item.active span{
+  color:#111111!important;
+  -webkit-text-fill-color:#111111!important;
+}
+body[data-active-page] .sidebar .nav-item.active,
+body[data-active-page] .sidebar .nav-item[aria-current="page"]{
+  background:#e5f0f5!important;
+  border-left-color:#176a8d!important;
+}
+.suita107-flow-note{
+  display:block;margin:6px 0 16px;padding:7px 12px;
+  font-size:clamp(16px,1vw,19px)!important;font-weight:400;
+  line-height:1.5;color:#111!important;
+  border-left:3px solid #597c91;background:transparent;
+  overflow-wrap:break-word;
+}
+.suita107-flow-note[hidden]{display:none!important}
+#matlab-comparison #r32-replan-result[hidden]{display:none!important}
+#matlab-comparison .r32-replan-result{
+  margin-top:16px;padding-top:16px;border-top:1.8px solid #788995;
+  color:#111;
+}
+#matlab-comparison .r32-replan-result h3{
+  font-family:inherit;font-size:clamp(23px,1.5vw,27px)!important;
+  color:#111!important;font-weight:800;margin:0 0 12px;
+}
+#matlab-comparison .r32-replan-result-summary{
+  border:1.5px solid #98a7af;background:#edf3f6;
+  color:#111;font-size:18px;font-weight:500;
+  padding:13px 16px;margin-bottom:15px;
+  line-height:1.6;border-radius:6px;
+}
+#matlab-comparison .r32-replan-result .r32-simple-table-wrap{margin:12px 0 18px;max-width:100%;overflow-x:auto}
+#matlab-comparison .r32-replan-result .r32-simple-table{min-width:620px}
+#matlab-comparison #r32-replan-preview:disabled{opacity:.58;cursor:progress}
+/* Make the fixed 5-minute condition readable and prevent clipping. */
+#matlab-comparison .r32-fixed-chip{min-height:52px!important;line-height:1.35!important;overflow:visible!important;white-space:nowrap!important}
+
+.suita107-data-note{display:flex;gap:12px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.suita107-inline-link{font-size:17px;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:#111!important;white-space:normal}
+.suita107-inline-link:hover{color:#154e6b!important}
