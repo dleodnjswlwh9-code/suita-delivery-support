@@ -1,0 +1,180 @@
+<style id="suita-ui-ver20">
+/* Suita Delivery ver20 — maintain the existing flow and algorithms.
+   Legibility first: text at 18–20 CSS px for interface labels, rhythm via responsive layout.
+   No external fonts or JS dependency. This stylesheet is also embedded as a fallback. */
+:root{--suita-gothic:"Meiryo","Yu Gothic","Noto Sans CJK JP",sans-serif;--v20-label:clamp(20px,1.15vw,23px);--v20-small:clamp(17px,1vw,19px);--v20-rule:#87939b;--v20-dark:#111}
+body .main-content :is(.allocation-page,.p70-page,.plan-page,#matlab-comparison,.city-replan-page,.p2-ui,.result-v35,.v53-data-page){min-width:0!important}
+body .main-content :is(.allocation-page,.p70-page,.plan-page,#matlab-comparison,.city-replan-page,.p2-ui,.result-v35,.v53-data-page) :is(input,select,button){font-family:inherit}
+/* Labels stay readable on Windows laptops, projectors and scaled displays.
+   Body numbers can be emphasized while secondary labels stay a regular weight. */
+body .main-content .allocation-page :is(.v89-roster-row span,.allocation-summary-box span,.v75-supply-conversion,.stage-minimum-chip span,.stage-minimum-summary .stage-minimum-chip span,.allocation-sort-control span,.allocation-v20-legend,.v19-help-label){
+  font-size:var(--v20-label)!important;font-weight:500!important;line-height:1.42!important;color:var(--v20-dark)!important;letter-spacing:0!important;
+}
+body .main-content .allocation-page .v89-roster-row{min-height:52px!important;gap:15px!important;padding:12px 3px!important;flex-wrap:wrap!important}
+body .main-content .allocation-page .v89-roster-row strong{font-size:clamp(25px,1.55vw,31px)!important;line-height:1.3!important}
+body .main-content .allocation-page .allocation-summary-row{min-height:106px!important;align-items:stretch!important}
+body .main-content .allocation-page .allocation-summary-box{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;flex-wrap:wrap!important;padding:18px 22px!important}
+body .main-content .allocation-page .allocation-summary-box span{font-size:clamp(19px,1.18vw,23px)!important;white-space:normal!important;word-break:keep-all!important}
+body .main-content .allocation-page .allocation-summary-box strong{font-size:clamp(28px,1.7vw,35px)!important;white-space:nowrap!important}
+body .main-content .allocation-page .stage-minimum-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;margin:12px 0 16px!important}
+body .main-content .allocation-page .stage-minimum-summary .stage-minimum-chip{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0!important;
+  min-height:68px!important;padding:13px 16px!important;flex-wrap:wrap!important;border:1.5px solid var(--v20-rule)!important;
+}
+body .main-content .allocation-page .stage-minimum-summary .stage-minimum-chip span{font-size:var(--v20-label)!important;word-break:keep-all!important}
+body .main-content .allocation-page .stage-minimum-summary .stage-minimum-chip strong{font-size:clamp(19px,1.15vw,24px)!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body .main-content .allocation-page .allocation-result-toolbar :is(.allocation-sort-control span,.v24-results-name){font-size:var(--v20-label)!important}
+body .main-content .allocation-page .allocation-result-toolbar .condition-help{font-size:15px!important}
+body .main-content .allocation-page .allocation-table :is(th,td){font-size:clamp(17px,1vw,20px)!important;line-height:1.45!important}
+
+/* Delivery / loading page: single-line title and value; no accidental vertical breaks. */
+body .main-content .p70-page .p70-supply{
+  display:grid!important;grid-template-columns:minmax(215px,290px) minmax(0,1fr)!important;gap:18px!important;
+  align-items:center!important;max-width:100%!important;margin:14px 0 22px!important;
+}
+body .main-content .p70-page .p70-supply .p70-title{min-width:0!important}
+body .main-content .p70-page .p70-supply .p70-title label{
+  font-size:clamp(21px,1.3vw,25px)!important;line-height:1.35!important;font-weight:700!important;
+  white-space:nowrap!important;word-break:keep-all!important;color:#111!important;
+}
+body .main-content .p70-page .p70-supply input{
+  box-sizing:border-box!important;max-width:100%!important;width:100%!important;min-width:0!important;height:62px!important;
+  padding:10px 18px!important;font-size:clamp(24px,1.55vw,31px)!important;font-weight:700!important;letter-spacing:.01em!important;
+}
+body .main-content .p70-page .p69-heading h2{font-size:clamp(24px,1.55vw,29px)!important;line-height:1.35!important}
+body .main-content .p70-page .p69-field label{font-size:var(--v20-label)!important;line-height:1.45!important;font-weight:500!important;word-break:keep-all!important}
+body .main-content .p70-page .p69-field small{font-size:var(--v20-small)!important;font-weight:400!important;color:#111!important}
+body .main-content .p70-page .p70-hub h3{font-size:clamp(22px,1.25vw,26px)!important}
+body .main-content .p70-page .v1-operation-time,
+body .main-content .p70-page .v1-operation-loading{align-items:start!important}
+
+/* Delivery-plan dashboard: keep the data, vehicle, and map styles but make typography legible. */
+body .main-content .plan-page .v24-plan-data-line{
+  min-width:0!important;gap:9px!important;padding:14px 16px!important;
+  border:0!important;border-right:1.5px solid var(--v20-rule)!important;
+  background:transparent!important;border-radius:0!important;
+}
+body .main-content .plan-page .v24-plan-data-line:last-child{border-right:0!important}
+body .main-content .plan-page .v24-plan-data-line span{
+  font-size:clamp(20px,1.15vw,23px)!important;line-height:1.4!important;color:#111!important;
+  font-weight:500!important;white-space:normal!important;word-break:keep-all!important;
+}
+body .main-content .plan-page .v24-plan-data-line strong{font-size:clamp(25px,1.55vw,32px)!important;line-height:1.25!important;font-weight:700!important;color:#111!important}
+body .main-content .plan-page .v24-plan-loaded .section-title,
+body .main-content .plan-page .vehicle-card .section-title{font-size:clamp(23px,1.45vw,29px)!important}
+body .main-content .plan-page .v24-plan-loaded{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;align-content:start!important;
+}
+body .main-content .plan-page .v24-plan-loaded .section-title{
+  grid-column:1/-1!important;display:block!important;min-width:0!important;margin:0 0 10px!important;
+}
+body .main-content .plan-page .vehicle-card :is(.v22-vehicle-count span,.v22-vehicle-block a){font-size:var(--v20-label)!important;line-height:1.45!important;font-weight:500!important}
+body .main-content .plan-page .vehicle-card .v22-vehicle-count strong{font-size:clamp(26px,1.6vw,33px)!important}
+body .main-content .plan-page .suita107-inline-summary,
+body .main-content .plan-page .suita107-inline-summary span,
+body .main-content .plan-page .suita107-legend,
+body .main-content .plan-page .suita107-legend span,
+body .main-content .plan-page .suita107-toolbar #nearby-distance-message{
+  font-size:var(--v20-label)!important;line-height:1.46!important;font-weight:500!important;color:#111!important;
+}
+body .main-content .plan-page .suita107-legend{display:flex!important;align-items:center!important;gap:12px 22px!important;flex-wrap:wrap!important}
+body .main-content .plan-page .map-title-row .map-card-title{font-size:clamp(24px,1.48vw,30px)!important}
+body .main-content .plan-page .suita107-toolbar{gap:12px!important;padding:13px 16px!important}
+
+/* Rev32 example: large readable labels without inflating all controls. */
+#matlab-comparison .r32-simple-table :is(th,td),
+#matlab-comparison .r32-round-table :is(th,td){font-size:clamp(17px,1.0vw,20px)!important;line-height:1.5!important}
+#matlab-comparison .r32-round-table th:nth-child(5),
+#matlab-comparison .r32-round-table td:nth-child(5){word-break:keep-all!important;overflow-wrap:normal!important;padding:13px 18px!important;text-align:left!important}
+#matlab-comparison .r32-round-table td:nth-child(5){font-size:clamp(20px,1.10vw,23px)!important}
+#matlab-comparison .r32-replan-controls{gap:clamp(12px,1.25vw,24px)!important;align-items:end!important}
+#matlab-comparison .r32-replan-controls label{display:flex!important;flex-direction:column!important;min-width:0!important;gap:9px!important}
+#matlab-comparison .r32-replan-controls label span{
+  display:block!important;min-height:27px!important;margin:0!important;
+  font-size:clamp(20px,1.12vw,23px)!important;line-height:1.42!important;font-weight:500!important;color:#111!important;
+  word-break:keep-all!important;
+}
+#matlab-comparison .r32-replan-controls :is(select,input){
+  box-sizing:border-box!important;display:block!important;width:100%!important;max-width:100%!important;
+  font-size:clamp(20px,1.12vw,23px)!important;min-height:58px!important;height:58px!important;
+  padding:10px 14px!important;text-align:left!important;
+}
+#matlab-comparison .r32-replan-controls button{
+  width:100%!important;min-height:58px!important;height:auto!important;
+  font-size:clamp(19px,1.13vw,23px)!important;line-height:1.36!important;
+}
+#matlab-comparison .r32-replan-strip :is(span,strong){font-size:clamp(18px,1.02vw,21px)!important;line-height:1.35!important}
+#matlab-comparison .r32-replan-strip strong{font-size:clamp(25px,1.48vw,30px)!important}
+#matlab-comparison .r32-replan-result :is(th,td){font-size:clamp(17px,1vw,20px)!important}
+
+/* Keep microtext in other workflow screens from shrinking to a serif-looking fallback. */
+body .main-content .v53-data-page :is(.v53-data-card p,.v53-data-information small,.v53-data-meta,.v53-data-list small){font-size:var(--v20-small)!important;line-height:1.5!important}
+body .main-content .city-replan-page :is(label,.city-replan-note,.city-stock-legend,.p2-row-title p),
+body .main-content .p2-ui :is(.p2-notice,.p2-status,.p2-road-alert,.p2-route-toolbar label,.p2-stage-caption),
+body .main-content .result-v35 :is(.result-v35-subheading,.result-v35-note,.result-v35-legend){font-size:var(--v20-label)!important;line-height:1.5!important}
+/* 1.5px readable dividers, never faint hairlines on high DPI monitors. */
+body .main-content :is(.p70-page,.allocation-page,.plan-page,#matlab-comparison) :is(.p69-heading,.v24-plan-data-line,.suita107-toolbar){border-color:var(--v20-rule)!important}
+
+@media(max-width:1450px){
+ body .main-content .allocation-page .stage-minimum-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .main-content .allocation-page .stage-minimum-summary .stage-minimum-chip:last-child{grid-column:1/-1!important}
+ body .main-content .plan-page .v24-plan-loaded{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body .main-content .plan-page .v24-plan-data-line{border-right:0!important;border-bottom:1.5px solid var(--v20-rule)!important}
+ body .main-content .plan-page .v24-plan-data-line:last-child{grid-column:1/-1!important;border-bottom:0!important}
+}
+@media(max-width:1050px){
+ body .main-content .p70-page .p70-supply{grid-template-columns:minmax(210px,280px) minmax(0,1fr)!important}
+ body .main-content .allocation-page .allocation-summary-box{padding:16px!important}
+}
+@media(max-width:760px){
+ body .main-content .allocation-page .stage-minimum-summary{grid-template-columns:1fr!important}
+ body .main-content .allocation-page .stage-minimum-summary .stage-minimum-chip:last-child{grid-column:auto!important}
+ body .main-content .allocation-page .allocation-summary-box{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}
+ body .main-content .p70-page .p70-supply{grid-template-columns:1fr!important;gap:9px!important}
+ body .main-content .p70-page .p70-supply .p70-title label{white-space:normal!important}
+ body .main-content .plan-page .v24-plan-loaded{grid-template-columns:1fr!important}
+ body .main-content .plan-page .v24-plan-data-line{grid-column:1!important;padding:11px 8px!important}
+ body .main-content .plan-page .v24-plan-data-line:last-child{border-bottom:0!important}
+ #matlab-comparison .r32-replan-controls{grid-template-columns:1fr!important}
+ #matlab-comparison .r32-round-table{min-width:760px!important}
+}
+@media(max-width:450px){
+ :root{--v20-label:17px;--v20-small:16px}
+ body .main-content .plan-page .suita107-inline-summary,
+ body .main-content .plan-page .suita107-legend,
+ body .main-content .plan-page .suita107-legend span{font-size:17px!important}
+ body .main-content .allocation-page .allocation-summary-box span{font-size:18px!important}
+ body .main-content .p70-page .p70-supply input{font-size:21px!important}
+}
+
+/* Keep all three data metrics on one horizontal line on desktop, not 2+1. */
+@media(min-width:1451px){
+ body .main-content .plan-page .plan-input-grid .v24-plan-loaded{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:auto auto!important;align-items:stretch!important;
+ }
+ body .main-content .plan-page .plan-input-grid .v24-plan-loaded .section-title{grid-column:1/-1!important}
+ body .main-content .plan-page .plan-input-grid .v24-plan-loaded .v24-plan-data-line{
+  grid-column:auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+  border-right:1.5px solid var(--v20-rule)!important;border-bottom:0!important;padding:14px 10px!important;
+ }
+ body .main-content .plan-page .plan-input-grid .v24-plan-loaded .v24-plan-data-line:last-child{border-right:0!important}
+}
+
+body .main-content .plan-page #nearby-distance-message:empty{display:none!important}
+
+/* Read-only supply quantity must wrap on narrow laptops/mobile instead of clipping in an input. */
+body .main-content .p70-page .p70-supply output#p70-stock-total{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;min-width:0!important;width:100%!important;
+  min-height:62px!important;height:auto!important;padding:10px 18px!important;
+  border:1.5px solid #87939b!important;border-radius:7px!important;background:#fff!important;color:#111!important;
+  font-size:clamp(23px,1.55vw,31px)!important;font-weight:700!important;
+  line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:keep-all!important;
+}
+
+/* Consistent system-font stack: MS Gothic's tiny bitmap glyphs must not be
+   mixed with smooth large headings on different Windows PCs. */
+html, body, body *{font-family:var(--suita-gothic)!important}
+
+</style>
