@@ -1,0 +1,43 @@
+<style>
+/* ver18 | Keep previous structure, improve visibility and remove narrow fixed inventory field. */
+body .main-content .p70-page .p70-supply{
+ max-width:100%!important;width:100%!important;display:grid!important;
+ grid-template-columns:minmax(230px, 330px) minmax(350px, 1fr)!important;
+ gap:22px!important;align-items:center!important;justify-content:stretch!important;
+}
+body .main-content .p70-page .p70-supply #p70-stock-total{
+ display:block!important;width:100%!important;min-width:0!important;
+ max-width:none!important;font-size:clamp(21px,1.75vw,29px)!important;
+ padding:14px 20px!important;font-weight:600!important;
+ text-overflow:clip!important;white-space:nowrap!important;
+}
+body .main-content .p70-page .p70-supply .p70-title label{
+ font-size:clamp(20px,1.38vw,24px)!important;font-weight:700!important;line-height:1.4!important;
+}
+body .main-content .plan-page .suita107-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#111;line-height:1.5;font-size:16px;font-weight:500;}
+body .main-content .plan-page .suita107-legend>span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+body .main-content .plan-page .suita107-legend i{display:inline-block;flex:none;}
+body .main-content .plan-page .suita107-mark-original{width:11px;height:11px;border-radius:50%;background:#176dc5;border:1px solid #fff;box-shadow:0 0 0 1px #176dc5;}
+body .main-content .plan-page .suita107-mark-rep{width:14px;height:14px;border-radius:50%;border:3px solid #c33438;background:#fff;}
+body .main-content .plan-page .suita107-mark-link{width:23px;height:0;border-top:3px solid #ce303a;}
+.city-replan-page .city-stock-graph{margin:20px 0 12px;border-top:1.5px solid #8a9ca5;padding-top:16px;}
+.city-replan-page .city-stock-graph-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+.city-replan-page .city-stock-graph h3{font-size:clamp(21px,1.5vw,26px);font-weight:700;color:#111;margin:0;}
+.city-replan-page .city-stock-legend{display:flex;gap:17px;flex-wrap:wrap;font-size:17px;color:#111;font-weight:500;}
+.city-replan-page .city-stock-legend>span{display:flex;align-items:center;gap:7px;}
+.city-replan-page .city-stock-key{display:inline-block;width:16px;height:16px;border-radius:3px;background:#3477ad;}
+.city-replan-page .city-stock-key.added{background:#3c956b;}
+.city-replan-page #city-stock-chart{width:100%;height:auto;max-height:310px;display:block;background:#fff;}
+.city-replan-page .city-stock-chart-note{font-size:16px;color:#333;line-height:1.6;margin:2px 0 0;font-weight:400;}
+@media(max-width:1050px){
+ body .main-content .p70-page .p70-supply{grid-template-columns:1fr!important;gap:10px!important;}
+ body .main-content .p70-page .p70-supply #p70-stock-total{max-width:none!important;}
+}
+@media(max-width:650px){
+ body .main-content .plan-page .suita107-legend{font-size:15px;gap:8px 12px;}
+ body .main-content .p70-page .p70-supply{grid-template-columns:minmax(0,1fr)!important;}
+ body .main-content .p70-page .p70-supply #p70-stock-total{font-size:18px!important;padding:12px 9px!important;}
+ .city-replan-page .city-stock-legend{font-size:15px;gap:12px;}
+ .city-replan-page .city-stock-graph{padding-top:12px;}
+}
+</style>
