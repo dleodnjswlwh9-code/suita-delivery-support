@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}物資輸送例題｜Rev32{% endblock %}
+{% block content %}
+<style>
+#matlab-comparison .r36-plot-wrap{position:relative}
+#matlab-comparison .r36-popup{position:absolute;z-index:20;max-width:calc(100% - 16px);width:260px;padding:12px 16px;background:white;border:2px solid #444;border-radius:9px;color:#111;font-size:17px;line-height:1.55;box-shadow:0 4px 16px #0002;white-space:normal;overflow-wrap:anywhere}
+#matlab-comparison .r36-popup[hidden]{display:none!important}
+#matlab-comparison .r36-popup button{float:right;border:0;background:white;font-size:22px;color:#111;cursor:pointer}
+#matlab-comparison .r32-chart-scroll :is(#r32-replan-plot,#r32-replan-chart){width:100%;height:auto;min-width:680px;display:block;margin:0 auto}
+#matlab-comparison .r32-chart-scroll{overflow-x:auto}
+#matlab-comparison .r32-bar-legend i{display:inline-block;width:17px;height:17px;vertical-align:middle;margin-right:5px;border:1px solid #555}
+#matlab-comparison .r32-setting-panel .r32-block-head{justify-content:flex-start!important;gap:14px!important}
+#matlab-comparison .r32-setting-panel .r32-inline-switch{margin:0!important}
+#matlab-comparison .r32-settings-two > section + section{border-left:2px solid #555!important;padding-left:18px!important}
+@media(max-width:800px){ #matlab-comparison .r32-settings-two > section + section{border-left:0!important;border-top:2px solid #555!important;padding-left:0!important;padding-top:18px!important}}
+#matlab-comparison .r37-confirm{display:block;margin:20px auto 0;padding:13px 24px;font-size:21px;font-weight:700;background:#9e3333;color:#fff;border:1px solid #752525;border-radius:6px;cursor:pointer}
+#matlab-comparison .r37-confirm:disabled{opacity:.55;cursor:default}
+#matlab-comparison .r37-history{margin:15px 0;display:grid;gap:8px}
+#matlab-comparison .r37-history div{border:1px solid #555;padding:10px 12px;font-size:18px}
+#matlab-comparison .r37-hatch{background:repeating-linear-gradient(135deg,transparent 0px,transparent 4px,#333 4px,#333 6px)!important}
+#matlab-comparison [hidden]{display:none!important}
+</style>
+<div id="matlab-comparison" class="rev32-operator-ui">
+  <div class="r32-page-head">
+    <h1>物資輸送例題</h1>
+  </div>
+
+  <section class="r32-card">
+    <div class="r32-card-head"><h2>配送条件</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-summary-strip">
+        <div><span>避難所</span><strong>6か所</strong></div>
+        <div><span>拠点在庫</span><strong>40箱</strong></div>
+        <div><span>車両</span><strong>2台</strong><em>各10箱</em></div>
+        <div><span>最大配送回数</span><strong>3回</strong></div>
+      </div>
+
+      <div class="r32-settings-two">
+        <section class="r32-setting-panel">
+          <div class="r32-block-head">
+            <h3>目標配分率</h3>
+            <div class="r32-inline-switch" id="r32-target-mode">
+              <button type="button" data-mode="fixed" aria-pressed="true">固定</button>
+              <button type="button" data-mode="byShelter" aria-pressed="false">避難所別</button>
+            </div>
+          </div>
+          <div class="r32-setting-tools">
+            <div id="r32-target-fixed-wrap" class="r32-fixed-inline">
+              <label for="r32-target-fixed">共通の目標配分率</label>
+              <div class="r32-percent-input"><input id="r32-target-fixed" type="number" min="0" max="95" step="1" value="50"><span aria-hidden="true">%</span></div>
+            </div>
+          </div>
+          <div id="r32-target-preview" class="r32-table-wrap"></div>
+          <div id="r32-target-list" class="r32-table-wrap" hidden></div>
+        </section>
+
+        <section class="r32-setting-panel">
+          <div class="r32-block-head">
+            <h3>緊急度</h3>
+            <div class="r32-inline-switch" id="r32-gamma-mode">
+              <button type="button" data-mode="uniform" aria-pressed="false">一律</button>
+              <button type="button" data-mode="byShelter" aria-pressed="true">避難所別</button>
+            </div>
+          </div>
+          <div class="r32-setting-tools r32-setting-tools-urgency">
+            <div id="r32-gamma-fixed-wrap" class="r32-fixed-inline" hidden>
+              <label for="r32-gamma-fixed">共通の緊急度</label>
+              <input id="r32-gamma-fixed" type="number" min="1" max="10" step="0.1" value="1">
+            </div>
+
+          </div>
+          <div id="r32-gamma-preview" class="r32-table-wrap" hidden></div>
+          <div id="r32-gamma-values" class="r32-table-wrap"></div>
+        </section>
+      </div>
+
+      <div class="r32-settings-bottom">
+        <section class="r32-setting-mini">
+          <div class="r32-block-head"><h3>配分の調整幅</h3></div>
+          <div class="r32-inline-switch" id="r32-delta">
+            <button type="button" data-value="0">なし</button>
+            <button type="button" data-value="0.02">2%</button>
+            <button type="button" data-value="0.07">7%</button>
+          </div>
+        </section>
+        <section class="r32-setting-mini">
+          <div class="r32-block-head"><h3>立ち寄り作業時間</h3></div>
+          <div class="r32-fixed-chip">5分</div>
+        </section>
+      </div>
+
+      <div class="r32-calc-action" id="r32-calc-action">
+        <span id="r32-calc-message" role="status" aria-live="polite"></span>
+        <button id="r32-recalculate" type="button">新規計算</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="r32-card" data-r32-result>
+    <div class="r32-card-head"><h2>配送候補の比較</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-priority-bar" id="r32-priority">
+        <button type="button" data-value="time">配送時間優先</button>
+        <button type="button" data-value="urgency">早期供給優先</button>
+        <button type="button" data-value="balance">時間・早期供給の両立</button>
+      </div>
+
+      <div class="r32-plot-panel r36-plot-wrap">
+        <h3>配送候補の比較グラフ</h3>
+        <div class="r32-chart-scroll" role="region" aria-label="配送候補グラフの表示領域" tabindex="0"><svg id="r32-plot" viewBox="0 0 960 540" role="img" aria-label="配送候補の比較グラフ"></svg></div>
+        <div id="r32-plot-popup" class="r36-popup" role="status" hidden></div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <section class="r32-card" data-r32-result>
+    <div class="r32-card-head"><h2>配送計画</h2></div>
+    <div class="r32-card-body">
+      <div class="r32-plan-head">
+        <h3>第1回配送計画（避難所別・累積）</h3>
+        <div class="r32-plan-summary" id="r32-bars-summary"></div>
+      </div>
+      <div class="r32-bar-legend" id="r32-bar-legend"></div>
+      <div class="r32-chart-scroll" role="region" aria-label="避難所別配送グラフの表示領域" tabindex="0"><svg id="r32-bar-chart" viewBox="0 0 1020 500" role="img" aria-label="避難所別配送計画"></svg></div>
+      <div class="r32-round-table-wrap">
+        <table class="r32-simple-table r32-round-table">
+          <thead>
+            <tr><th>配送回</th><th>配送箱数</th><th>車両数</th><th>所要時間</th><th>主な配送先</th></tr>
+          </thead>
+          <tbody id="r32-round-details"></tbody>
+        </table>
+      </div>
+      <button type="button" id="r37-confirm-first" class="r37-confirm">第1回配送確定</button>
+      <p id="r37-initial-lock" role="status"></p>
+    </div>
+  </section>
+
+  <section class="r32-card" id="r37-rolling" data-r32-result hidden>
+    <div class="r32-card-head"><h2>再配分</h2></div>
+    <div class="r32-card-body">
+      <h3 id="r37-stage-title">第2回配送計画</h3>
+      <p style="font-size:16px">例題の計画量を配送済みとして確定するシミュレーション</p>
+      <div id="r37-history" class="r37-history"></div>
+      <details id="r37-stage2-history" hidden><summary>第2回確定時の累積配送計画</summary><div class="r32-bar-legend" id="r37-stage2-legend"></div><div class="r32-chart-scroll"><svg id="r37-stage2-chart" viewBox="0 0 1020 500" role="img" aria-label="第2回確定時の累積配送計画"></svg></div></details>
+      <div class="r32-replan-strip" id="r32-replan-metrics"></div>
+      <div class="r32-replan-controls" id="r37-replan-controls">
+        <label><span>追加補給量（箱）</span><input id="r32-replenishment" type="number" min="0" max="1000" step="1" value="15"></label>
+        <label><span>追加車両数（台）</span><input id="r37-add-vehicles" type="number" min="0" max="8" step="1" value="0"></label>
+        <label><span>次回の優先基準</span>
+          <select id="r32-next-priority">
+            <option value="time">配送時間優先</option>
+            <option value="urgency">早期供給優先</option>
+            <option value="balance">時間・早期供給の両立</option>
+          </select>
+        </label>
+        <button type="button" id="r32-replan-preview">再配分を計算</button>
+      </div>
+      <p id="r32-replan-note" class="r32-replan-note" role="status" aria-live="polite"></p>
+      <div id="r32-replan-result" class="r32-replan-result" hidden>
+        <h3>再配分の計算結果</h3>
+        <div id="r32-replan-summary" class="r32-replan-result-summary"></div>
+        <div class="r32-plot-panel r36-plot-wrap"><h3>再配分の配送候補</h3><div class="r32-chart-scroll"><svg id="r32-replan-plot" viewBox="0 0 960 540" role="img" aria-label="再配分の配送候補"></svg></div><div id="r32-replan-plot-popup" class="r36-popup" role="status" hidden></div></div>
+        <h3>再配分後の避難所別配送計画</h3>
+        <div id="r32-replan-legend" class="r32-bar-legend"></div>
+        <div class="r32-chart-scroll"><svg id="r32-replan-chart" viewBox="0 0 1020 500" role="img" aria-label="再配分後の避難所別配送計画"></svg></div>
+        <div class="r32-simple-table-wrap">
+          <table class="r32-simple-table r32-replan-table"><thead><tr>
+            <th>配送先</th><th>確定済（箱）</th><th>再配分（箱）</th><th>累計（箱）</th>
+          </tr></thead><tbody id="r32-replan-rows"></tbody></table>
+        </div>
+        <div class="r32-simple-table-wrap">
+          <table class="r32-simple-table"><thead><tr><th>配送回</th><th>車両</th><th>配送量</th><th>所要時間</th><th>配送先</th></tr></thead><tbody id="r32-replan-routes"></tbody></table>
+        </div>
+        <button type="button" id="r37-confirm-next" class="r37-confirm">第2回配送確定</button>
+      </div>
+      <button type="button" id="r37-reset" class="r37-confirm">最初からやり直す</button>
+    </div>
+  </section>
+
+
+</div>
+
+
+<script id="mc-data" type="application/json">{{ cases|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='matlab_comparison.js') }}?v=37" defer></script>{% endblock %}
