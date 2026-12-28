@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}追加補給・再配分｜吹田市救援物資配分配送支援システム{% endblock %}
+{% block content %}
+<section class="city-replan-page">
+  <h1>追加補給・再配分</h1>
+  <div id="city-replan-error" class="city-replan-status error" role="alert" hidden></div>
+  <section class="p2-panel">
+    <div class="p2-row-title"><h2 id="city-round-heading">配送計画の再配分時点</h2></div>
+    <label class="city-cutoff-label" for="city-replan-cutoff">何回目の配送終了後に追加補給するか
+      <select id="city-replan-cutoff" aria-label="再配分時点の配送回を選択"></select>
+    </label>
+    <p class="city-replan-status">計画量による試算または入力した実績を反映します　入力した実績は現地の配送完了を独立に証明するものではありません</p>
+    <label>引継ぎ方法 <select id="city-replan-kind"><option value="scenario">計画に基づく試算</option><option value="actual">現在回の配送実績</option></select></label>
+    <details id="city-actual-panel" hidden open><summary>現在回の実配送量・所要時間</summary><label>実際の所要時間（分）<input type="number" id="city-actual-minutes" min="0" step="0.1"></label><div style="max-height:300px;overflow:auto"><table class="p2-table"><thead><tr><th>避難所</th><th>計画量</th><th>実配送量</th></tr></thead><tbody id="city-actual-rows"></tbody></table></div></details>
+    <div class="city-replan-grid">
+      <div class="city-stat"><span>選択時点までの累計配送量</span><strong id="city-round-delivered">—</strong></div>
+      <div class="city-stat"><span>配送後の拠点残量</span><strong id="city-round-stock">—</strong></div>
+      <div class="city-stat"><span>残り配送可能回数</span><strong id="city-round-remaining">—</strong></div>
+    </div>
+    <div class="p2-table-scroll"><table class="p2-table"><thead><tr><th>拠点</th><th>累計配送量（人日分）</th><th>配送後残量（人日分）</th></tr></thead><tbody id="city-round-hub-rows"></tbody></table></div>
+  </section>
+  <section class="p2-panel">
+    <div class="p2-row-title"><h2>追加補給量と次回の条件</h2></div>
+    <div class="city-replan-inputs">
+      <label for="city-supp-north">北部拠点 追加補給量（人日分）<input id="city-supp-north" type="number" min="0" max="10000000" step="1" value="0"></label>
+      <label for="city-supp-south">南部拠点 追加補給量（人日分）<input id="city-supp-south" type="number" min="0" max="10000000" step="1" value="0"></label>
+      <label for="city-fleet-change">車両増減数（台）<input id="city-fleet-change" type="number" min="-49" max="49" step="1" value="0" aria-describedby="city-fleet-preview"><span id="city-fleet-preview" style="font-size:16px;font-weight:500;color:#111" aria-live="polite"></span></label>
+      <label for="city-replan-delta">配分公平性の許容幅（Δ）<input id="city-replan-delta" type="number" min="0" max="10" step="0.001" value="0.02"></label>
+      <label for="city-extra-rounds">次回配送可能回数<input id="city-extra-rounds" type="number" min="1" max="50" step="1" value="3"></label>
+    </div>
+    {% from '_city_priority.html' import city_priority %}
+{{ city_priority('city-next-priority', '次回配送計画の優先基準') }}
+    <div class="city-stock-graph" id="city-stock-graph-panel" aria-label="追加補給前後の拠点在庫グラフ">
+      <div class="city-stock-graph-head"><h3>追加補給後の拠点在庫</h3>
+        <div class="city-stock-legend"><span><i class="city-stock-key remaining"></i>配送後残量</span><span><i class="city-stock-key added"></i>追加補給量</span></div>
+      </div>
+      <svg id="city-stock-chart" viewBox="0 0 900 310" role="img" aria-label="北部・南部拠点ごとの配送後残量と追加補給量"></svg>
+      <p id="city-stock-chart-note" class="city-stock-chart-note" aria-live="polite"></p>
+    </div>
+    <p class="city-replan-status">追加補給が生じた回を選択し、その時点の残量と未配送先を引き継いで再配分します</p>
+    <div class="city-replan-footer"><a href="{{ url_for('routes_page') }}">物資輸送経路へ戻る</a><button id="city-recalculate" type="button">追加補給を反映して再配分する</button></div>
+    <p id="city-replan-status" class="city-replan-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="p2-panel" id="city-round-history" hidden>
+    <div class="p2-row-title"><h2>計画の履歴</h2></div>
+    <div class="p2-table-scroll"><table class="p2-table"><thead><tr><th>配送回</th><th>優先基準</th><th>配送量</th><th>所要時間（計画／実績）</th></tr></thead><tbody id="city-round-history-body"></tbody></table></div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static',filename='city_replenishment.js') }}?v=50-20261218"></script>
+{% endblock %}
